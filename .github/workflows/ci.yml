@@ -1,4 +1,6 @@
 # Unit (matchstick) and end-to-end tests, the same two jobs CircleCI ran.
+# Ubuntu 22.04: graph-cli picks the matchstick binary by Ubuntu version, and matchstick 0.6.0 ships only
+# `binary-linux-22` (on 24.04 graph-cli asks for `binary-linux-20`, which 404s). CircleCI's image was 22.04 too.
 name: ci
 
 on:
@@ -15,7 +17,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -28,7 +30,7 @@ jobs:
         run: yarn test
 
   test_e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
